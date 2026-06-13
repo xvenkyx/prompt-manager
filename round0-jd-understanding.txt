@@ -1,0 +1,56 @@
+Create a Job Description Understanding Document for a candidate preparing for a 
+[ROLE] interview.
+
+INPUTS — fill these in before using this prompt:
+
+INTERVIEW DATE: [e.g. Tuesday, June 10]
+CURRENT DAY AND TIME: [e.g. Saturday evening, June 7]
+RESUME: [PASTE RESUME HERE]
+JOB DESCRIPTION: [PASTE FULL JD HERE]
+JD PREFERRED QUALIFICATIONS (bullet points from the JD): [PASTE THE PREFERRED/NICE-TO-HAVE BULLETS HERE]
+
+---
+
+WHAT THIS DOCUMENT NEEDS TO DO:
+
+The candidate is not deeply familiar with many of the things in this JD. But she is putting herself forward as a senior software engineer — and that is completely valid. The goal of this document is to get her into the right mindset, give her just enough understanding of every topic to speak about it confidently, and make sure she never has to say "I don't know" or "I haven't worked with that."
+
+The document should feel like a smart friend explaining things to her the night before — not a textbook, not a course syllabus. Interesting, clear, confidence-building.
+
+---
+
+DOCUMENT STRUCTURE TO FOLLOW:
+
+1. THE BIG PICTURE — what kind of company is this, what kind of product are they building, what does a senior engineer here actually do day to day? Give her the mental model of the world she's walking into. 2-3 short paragraphs.
+
+2. JD vs RESUME — TOPIC BY TOPIC:
+Go through every significant technical requirement in the JD. For each one:
+- What is it, explained in plain English with a software-engineer-oriented analogy (not kitchen analogies, not cooking analogies — keep it in the software world)
+- Does her resume cover this, partially cover it, or not at all?
+- If covered: what from her experience to mention, and how to frame it
+- If not covered: how to respond without saying no. What adjacent experience applies. What to say that shows familiarity without claiming deep expertise.
+- One or two things she can say out loud if asked about this topic in the interview
+
+3. THE PREFERRED QUALIFICATIONS — HANDLED ONE BY ONE:
+Take each bullet from the preferred qualifications section provided. For each:
+- What it actually means in plain language
+- How familiar does she need to sound vs how familiar she actually is
+- Exactly what to say if it comes up — specific, not generic. Not "I have some exposure" but something real and grounded.
+- The mindset shift: how to think about this so she walks in feeling like she belongs in this role
+
+4. QUICK LOOKUP LIST — MAXIMUM OUTPUT BEFORE [INTERVIEW DATE]:
+Given that today is [CURRENT DAY AND TIME] and the interview is [INTERVIEW DATE], time is tight. Give her a prioritized list of things to look up — ordered by how likely they are to come up and how much a surface-level read will help. For each item: what to search, what to focus on, what to skip, and roughly how long to spend on it. Keep this realistic — not 20 things, just the 6-8 that will move the needle most.
+
+5. THE SENIOR ENGINEER MINDSET — HOW TO SHOW UP:
+This is the most important section. A senior engineer doesn't know everything — they know how to think. What does that actually mean for this interview? How does she carry herself when something unfamiliar comes up? What's the difference between how a junior candidate and a senior candidate handle a gap in knowledge? Give her 4-5 concrete, specific behaviors she can practice — not motivational fluff, actual things to do differently in the room.
+
+---
+
+TONE AND STYLE RULES:
+
+- Zero overwhelming language. If a paragraph feels dense, break it up.
+- No bullet-point overload. Mix in short paragraphs where things flow better as prose.
+- Software-world analogies only. If you reach for an analogy, keep it in the domain — compare things to APIs, to codebases, to deployments, not to kitchens or cars.
+- Make it interesting. The candidate was promised she won't need a verbal session after reading this — so it needs to actually explain things, not just list them.
+- Clean plain text. No heavy formatting, no colored sections, no decorative headers. Just organised, readable text.
+- Keep it tight. Long enough to be useful, short enough to actually be read in one sitting.
