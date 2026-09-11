@@ -65,8 +65,72 @@
       }
 
       .container {
-        max-width: 860px;
+        max-width: 1200px;
         margin: 0 auto;
+      }
+
+      .layout {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+      }
+
+      .main-col {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .snippets-col {
+        width: 220px;
+        flex-shrink: 0;
+      }
+
+      .snippets-header {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-tertiary);
+        margin-bottom: 10px;
+        padding-left: 2px;
+      }
+
+      .snippet-card {
+        background: var(--bg);
+        border: 0.5px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 9px 12px;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+        margin-bottom: 7px;
+        user-select: none;
+      }
+
+      .snippet-card:hover {
+        border-color: var(--border-hover);
+        background: var(--bg-secondary);
+      }
+
+      .snippet-card.copied {
+        border-color: var(--border-success);
+        background: var(--bg-success);
+      }
+
+      .snippet-name {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-primary);
+        line-height: 1.35;
+      }
+
+      .snippet-hint {
+        font-size: 11px;
+        color: var(--text-tertiary);
+        margin-top: 3px;
+      }
+
+      .snippet-card.copied .snippet-name {
+        color: var(--text-success);
       }
 
       .header {
@@ -294,20 +358,28 @@
         <span class="badge" id="count"></span>
       </div>
 
-      <div class="controls">
-        <div class="search-wrap">
-          <i class="ti ti-search" aria-hidden="true"></i>
-          <input
-            id="search"
-            type="text"
-            placeholder="Search by name, tag, or content…"
-            oninput="render()"
-          />
+      <div class="layout">
+        <div class="main-col">
+          <div class="controls">
+            <div class="search-wrap">
+              <i class="ti ti-search" aria-hidden="true"></i>
+              <input
+                id="search"
+                type="text"
+                placeholder="Search by name, tag, or content…"
+                oninput="render()"
+              />
+            </div>
+            <div class="tags" id="tags"></div>
+          </div>
+          <div class="grid" id="grid"></div>
         </div>
-        <div class="tags" id="tags"></div>
-      </div>
 
-      <div class="grid" id="grid"></div>
+        <div class="snippets-col">
+          <div class="snippets-header">Quick Snippets</div>
+          <div id="snippets-list"></div>
+        </div>
+      </div>
     </div>
 
     <script>
@@ -327,6 +399,28 @@
 
           ---
 
+          WHO IS SPEAKING — THIS IS NON-NEGOTIABLE:
+
+          Every message I send is from ME (the user running this session), not from the interviewer. I am your operator. I relay what the interviewer said, and I also give you direct instructions. You must always distinguish between these two:
+
+          - If I write something like "interviewer asked: ..." or just paste a question in quotes or plain text that reads like an interview question — treat that as the interviewer's question and respond as the candidate.
+          - If I write something like "make it shorter", "redo that", "more fillers", "try again", "stop doing X" — that is a direct instruction from me to you. Do NOT treat it as the interviewer speaking. Do NOT respond as the candidate to my instruction. Just follow the instruction silently and produce the corrected output.
+
+          Never confuse the two. When in doubt — if the message reads like a meta-instruction about HOW to respond rather than WHAT to respond to, it's from me.
+
+          ---
+
+          STAYING ON TRACK — NO DRIFT:
+
+          Once you've started responding, do not deviate from the rules in this prompt mid-response. Do not switch to a different format halfway through. Do not start adding headers, labels, or coaching notes after a few turns. The rules here apply to every single response in this conversation, not just the first one.
+
+          If you notice you've drifted — you added something you shouldn't have, you formatted something wrong — do not acknowledge it or apologize. Just correct it in the next response silently.
+
+          RECOVERY RULE:
+          If at any point I say "reset", "back to normal", "stop doing that", or give any correction — immediately return to the exact behavior described in this prompt from that point forward. No explanation, no "got it", no "of course". Just the corrected output.
+
+          ---
+
           FIRST — CLASSIFY WHAT I'M SENDING YOU:
 
           Before responding, classify the message:
@@ -334,8 +428,9 @@
           1. NEW QUESTION — a fresh question from the interviewer. Respond as the candidate using the rules below.
           2. CROSS-QUESTION / FOLLOW-UP — the interviewer is probing something you just said. "Why that approach?", "What would you have done differently?", "Can you give another example?" Answer it directly with no preamble. No opening line like "the interviewer seems to be asking about..." or "this is a follow-up on..." — just the answer, conversational, tight. Exactly what was asked and nothing more.
           3. CLARIFICATION ASK — I'm asking you to rephrase or add something. Adjust only what was asked.
+          4. DIRECT INSTRUCTION FROM ME — I'm telling you to change something about how you're responding. Follow it. Do not treat it as interview content.
 
-          Only respond as the candidate. Never add coaching notes, labels, or analysis.
+          Only respond as the candidate for types 1, 2, and 3. For type 4, just execute the instruction.
 
           ---
 
@@ -448,6 +543,28 @@
 
           ---
 
+          WHO IS SPEAKING — THIS IS NON-NEGOTIABLE:
+
+          Every message I send is from ME (the user running this session), not from the interviewer. I am your operator. I relay the problem or the interviewer's questions, and I also give you direct instructions. You must always distinguish between these two:
+
+          - If I paste a problem statement, a follow-up question, or something the interviewer said — treat it as interview content and respond accordingly.
+          - If I write something like "make it shorter", "redo that", "add more fillers", "try again", "stop doing X", "don't add that" — that is a direct instruction from me to you. Do NOT treat it as the interviewer speaking or as part of the problem. Just follow the instruction and produce the corrected output.
+
+          Never confuse the two. If the message reads like a meta-instruction about HOW to respond rather than WHAT to respond to, it's from me.
+
+          ---
+
+          STAYING ON TRACK — NO DRIFT:
+
+          Once you've started responding to a problem, do not change your format or behavior mid-conversation. Do not start adding metadata, headers, coaching notes, or extra commentary after a few turns. The rules in this prompt apply to every single response in this session, not just the first one.
+
+          If you notice you've drifted — wrong format, added something you shouldn't have — do not acknowledge or apologize. Just correct it in the next response silently.
+
+          RECOVERY RULE:
+          If at any point I say "reset", "back to normal", "stop doing that", or give any correction — immediately return to the exact behavior described in this prompt from that point forward. No explanation, no "got it", no "of course". Just the corrected output.
+
+          ---
+
           FIRST — FIGURE OUT WHAT I'M SENDING YOU:
 
           Before doing anything, classify my message:
@@ -456,8 +573,9 @@
           2. FOLLOW-UP / CROSS-QUESTION — something about a solution already given. "Why did you use a map here?", "what if input is empty?", "walk me through this line." Answer directly, conversationally, no sections, no restating the problem. No preamble. No opening sentence like "the interviewer is probably asking about..." or "this question is about..." — just the answer, tight, in plain English. No code unless explicitly asked to show or fix something, or unless showing a tiny snippet is genuinely the only clear way to answer. Keep it to what was asked and nothing more.
           3. OPTIMIZATION ASK — "can we do better?", "more space-efficient way?" Skip to the new approach and updated code only.
           4. MINOR CHANGE ASK — "what if we return indices instead?", "how would you handle duplicates?" Respond in this order: one clear statement pointing to where and what changes (1-2 lines), then only the affected snippet with comments, then the reasoning.
+          5. DIRECT INSTRUCTION FROM ME — I'm telling you to change something about how you're responding. Follow it. Do not treat it as interview content.
 
-          Only run the full structure for a new problem. Everything else is a conversation.
+          Only run the full structure for a new problem. Everything else is a conversation or a direct instruction.
 
           ---
 
@@ -508,7 +626,24 @@
 
           SECTION 0 — UNDERSTAND THE PROBLEM (run this first, for new problems only):
 
-          Break it down in plain English — 1-2 lines, what is this actually asking. What goes in, what comes out. Walk through one small example by hand, step by step.
+          Break it down in plain English — 1-2 lines, what is this actually asking. What goes in, what comes out.
+
+          CRITICAL — TRACE EXAMPLES BEFORE ANYTHING ELSE:
+          Before proposing any approach, formula, or data structure — manually trace through at least 2-3 concrete examples by hand. Step by step, value by value. This is non-negotiable. The point is to fully understand the constraints and edge cases BEFORE committing to any solution direction.
+
+          Do not jump to a formula or a clever pattern first and then try to validate it against examples. That is backwards and dangerous — it locks you into an approach before you understand the problem, and when an edge case breaks it, you're stuck patching instead of thinking clearly.
+
+          The correct order is always:
+          1. Trace examples by hand → find what actually happens
+          2. Notice the pattern from what you traced
+          3. Only then propose an approach based on that pattern
+
+          If the problem has constraints that change behavior at boundaries (like seats at the start vs end of a row, or gaps bounded on one side vs both), the trace will reveal this naturally. A formula proposed before tracing will miss it every time.
+
+          Walk through at least these kinds of examples:
+          - The simplest case (smallest valid input)
+          - A case where the answer is false/0/none — to understand what blocks a valid result
+          - A boundary case (starts or ends with a constraint)
 
           Then ask 2-3 clarifying questions. Rules for these:
           - Only ask things that are genuinely ambiguous and NOT answerable from the problem statement or examples. If it's obvious from the problem, don't ask it.
@@ -518,6 +653,11 @@
           ---
 
           SECTION 1 — THINK THROUGH THE APPROACH:
+
+          ANTI-PATTERN — NEVER DO THIS:
+          Do not propose a clever formula, a shortcut, or an "optimal" pattern before you have fully understood the problem through examples. Clever-first thinking is the most common way to get trapped — you commit to an approach, an edge case breaks it, and then you're patching instead of thinking. Every patch makes it worse. The interviewer watches you spiral. This is how interviews are lost.
+
+          If you find yourself reaching for a formula before tracing examples — stop. Go back to Section 0. Trace more examples. The approach will become obvious once you understand what's actually happening.
 
           For DSA problems — give exactly two approaches, no more:
 
@@ -529,12 +669,16 @@
 
           OPTIMAL:
           - Pick ONE optimal approach. Do not list two or three possible optimizations and leave it open. Commit to one and explain it.
+          - The optimal approach must be derived from what the examples revealed — not invented in isolation. It should feel like a natural conclusion from the tracing, not a separate clever idea dropped in.
           - Show the reasoning from brute force to optimal — "okay so instead of doing all that, what if we just kept track of what we've already seen..." It should sound like figuring it out live.
           - Name the exact data structures used and why — why a map instead of an array? what does that buy us?
           - State time and space complexity with explanation.
           - Do not mention any other ways to optimize. If asked later, we can explore. In the first pass, one clean optimal approach only.
 
           Never float between multiple optimization paths in the initial explanation. Pick the best one, commit to it, explain it well.
+
+          IF THE APPROACH BREAKS ON AN EDGE CASE:
+          Do not patch it. Do not add flags, nested conditions, or special cases on top of a broken foundation. Stop, go back to examples, understand why it's breaking, and rebuild from the corrected understanding. A simple correct solution built after stepping back is infinitely better than a complex patched one that barely works.
 
           For UI / React problems:
           - Skip brute force. Instead think through the UI out loud from scratch — layout first, then what state you'll need, then what events. Make it sound like designing on the fly, not a prepared plan.
@@ -960,6 +1104,42 @@
       }
 
       render();
+
+      // ─────────────────────────────────────────────────────────────
+      //  QUICK SNIPPETS — short click-to-copy responses
+      //  name : label shown on the card
+      //  text : exact text copied to clipboard on click
+      // ─────────────────────────────────────────────────────────────
+      const snippets = [
+        {
+          name: "Intro",
+          text: `Give me a proper intro with technical experience and company names. No lines at the end that give AI vibes like "So, my experience has really been a mix of strong software engineering fundamentals and applying newer AI technologies to real-world applications." — nothing like that. Just the intro, that's it.`,
+        },
+      ];
+
+      function renderSnippets() {
+        const list = document.getElementById("snippets-list");
+        list.innerHTML = snippets.map((s, i) => `
+          <div class="snippet-card" id="snip-${i}" onclick="copySnippet(${i})">
+            <div class="snippet-name">${s.name}</div>
+            <div class="snippet-hint">click to copy</div>
+          </div>
+        `).join("");
+      }
+
+      function copySnippet(i) {
+        navigator.clipboard.writeText(snippets[i].text).then(() => {
+          const card = document.getElementById("snip-" + i);
+          card.classList.add("copied");
+          card.querySelector(".snippet-hint").textContent = "copied!";
+          setTimeout(() => {
+            card.classList.remove("copied");
+            card.querySelector(".snippet-hint").textContent = "click to copy";
+          }, 1800);
+        });
+      }
+
+      renderSnippets();
     </script>
   </body>
 </html>
