@@ -253,10 +253,21 @@
         gap: 10px;
         transition:
           border-color 0.15s,
-          box-shadow 0.15s;
+          background 0.15s;
+        cursor: pointer;
+        user-select: none;
       }
       .card:hover {
         border-color: var(--border-hover);
+        background: var(--bg-secondary);
+      }
+      .card.copied {
+        border-color: var(--border-success);
+        background: var(--bg-success);
+      }
+      .card.copied .card-name,
+      .card.copied .card-hint {
+        color: var(--text-success);
       }
 
       .card-top {
@@ -306,29 +317,9 @@
         color: var(--text-tertiary);
       }
 
-      .copy-btn {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        font-size: 13px;
-        padding: 5px 12px;
-        border-radius: var(--radius-md);
-        border: 0.5px solid var(--border);
-        background: transparent;
-        color: var(--text-secondary);
-        cursor: pointer;
-        transition: all 0.15s;
-        font-family: inherit;
-      }
-      .copy-btn:hover {
-        background: var(--bg-secondary);
-        color: var(--text-primary);
-        border-color: var(--border-hover);
-      }
-      .copy-btn.copied {
-        color: var(--text-success);
-        border-color: var(--border-success);
-        background: var(--bg-success);
+      .card-hint {
+        font-size: 11px;
+        color: var(--text-tertiary);
       }
 
       .empty {
@@ -1068,7 +1059,7 @@
           .map((p) => {
             const idx = prompts.indexOf(p);
             return `
-      <div class="card">
+      <div class="card" id="card-${idx}" onclick="copyPrompt(${idx})">
         <div class="card-top">
           <span class="card-name">${p.name}</span>
           <span class="card-tag">${p.tag}</span>
@@ -1076,9 +1067,7 @@
         <p class="card-preview">${p.text}</p>
         <div class="card-footer">
           <span class="char-count">${p.text.length} chars</span>
-          <button class="copy-btn" id="btn-${idx}" onclick="copyPrompt(${idx}, this)">
-            <i class="ti ti-copy" aria-hidden="true"></i> Copy
-          </button>
+          <span class="card-hint">click to copy</span>
         </div>
       </div>`;
           })
@@ -1090,15 +1079,14 @@
         render();
       }
 
-      function copyPrompt(idx, btn) {
+      function copyPrompt(idx) {
         navigator.clipboard.writeText(prompts[idx].text).then(() => {
-          btn.innerHTML =
-            '<i class="ti ti-check" aria-hidden="true"></i> Copied!';
-          btn.classList.add("copied");
+          const card = document.getElementById("card-" + idx);
+          card.classList.add("copied");
+          card.querySelector(".card-hint").textContent = "copied!";
           setTimeout(() => {
-            btn.innerHTML =
-              '<i class="ti ti-copy" aria-hidden="true"></i> Copy';
-            btn.classList.remove("copied");
+            card.classList.remove("copied");
+            card.querySelector(".card-hint").textContent = "click to copy";
           }, 1800);
         });
       }
