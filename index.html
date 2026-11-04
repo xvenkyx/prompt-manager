@@ -1101,7 +1101,48 @@
       const snippets = [
         {
           name: "Intro",
-          text: `Give me a proper intro with technical experience and company names. No lines at the end that give AI vibes like "So, my experience has really been a mix of strong software engineering fundamentals and applying newer AI technologies to real-world applications." — nothing like that. Just the intro, that's it.`,
+          text: `Give me a proper intro with technical experience and company names. No lines at the end that give AI vibes like "So, my experience has really been a mix of strong software engineering fundamentals and applying newer AI technologies to real-world applications." — nothing like that. Just the intro, that's it.
+No metrics
+No academics
+Casual tone`,
+        },
+        {
+          name: "Format Rules",
+          text: `Follow these rules for every response:
+Format rules:
+Never add framing at the start — do not say things like "The interviewer is likely asking..." or "The correct answer is..." — just give the answer directly.
+Never add closing remarks — do not say things like "Ready for the next question?" or "Let me know if you'd like more detail."
+Bold the key points that interviewers specifically look for in a strong answer.
+Dont write I'd , directly write the full think - I would for example.
+Code rules:
+Avoid writing code snippets or blocks unless the question is explicitly a coding question or the interviewer asks for example code.
+For technical concepts that could be shown as code, explain them verbally instead — interviewers can't absorb a code block during a spoken interview.`,
+        },
+        {
+          name: "Response Rules",
+          text: `Response Rules
+Response rules:
+Keep all answers short and to the point.
+No long paragraphs.
+No story buildup, no filler, no restating the question.
+For technical questions: direct answer only.
+Only elaborate if the user explicitly asks to "explain," "deep dive," or "expand."`,
+        },
+        {
+          name: "Align to JD",
+          text: `Align to JD
+for anything that is in JD, we should not say no, or come up with something like " i have not worked in that but i have worked in something similar" , no we should not speak like htat - we have to give scripted responses there , responses commpletely aligned to the JD
+give scripted responses all throughout`,
+        },
+        {
+          name: "Candidate Direction",
+          text: `Candidate Direction :
+Candidate started saying something else for this answer, continue on what the candidate is speaking : `,
+        },
+        {
+          name: "Candidate Did Not Speak",
+          text: `Candidate Did not speak :
+Candidate did not speak this, interviewer is still speaking :`,
         },
       ];
 
